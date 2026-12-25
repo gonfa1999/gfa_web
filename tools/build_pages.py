@@ -2,10 +2,15 @@
 
 Edit the content in this file and run:  python3 tools/build_pages.py
 The generated HTML files are committed, so GitHub Pages needs no build step."""
-import sys, pathlib, html
+import sys, pathlib, html, hashlib
 
 ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://gonfa1999.github.io/gfa_web/"
+
+def version(rel_path):
+    """Short content hash, appended as ?v= so browsers fetch the new file after every change
+    instead of reusing a cached copy (GitHub Pages caches assets for 10 minutes)."""
+    return hashlib.sha256((ROOT / rel_path).read_bytes()).hexdigest()[:10]
 CV = "files/Gonzalo-Ferrando-CV.pdf"
 LI = "https://www.linkedin.com/in/gonzalo-ferrando-alonso-54b77817a/"
 GH = "https://github.com/gonfa1999"
@@ -67,7 +72,7 @@ def page(key, title, desc, body, extra_head=""):
 <meta property="og:image:alt" content="Gonzalo Ferrando, ingeniero de software senior">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{pre}fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pre}styles/style.css">
+<link rel="stylesheet" href="{pre}styles/style.css?v={version('styles/style.css')}">
 <script>try{{if(localStorage.getItem("portfolio-language")==="en")document.documentElement.classList.add("pre-en")}}catch(e){{}}</script>{extra_head}
 </head>
 <body>
@@ -88,7 +93,7 @@ def page(key, title, desc, body, extra_head=""):
     <nav aria-label="{'Contacto'}"><a href="mailto:{EMAIL}">Email</a>{ext(LI, "LinkedIn")}{ext(GH, "GitHub")}<a href="{pre}{CV}" download>{bi("CV (PDF)", "CV (PDF, Spanish)")}</a></nav>
   </div>
 </footer>
-<script src="{pre}script.js" defer></script>
+<script src="{pre}script.js?v={version('script.js')}" defer></script>
 </body>
 </html>
 """
