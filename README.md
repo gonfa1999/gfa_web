@@ -12,7 +12,7 @@ The site brings together selected academic and personal projects, professional e
 
 - HTML5
 - CSS3
-- JavaScript
+- JavaScript (no frameworks, no external requests)
 - GitHub Pages
 
 ## Project structure
@@ -22,13 +22,29 @@ The site brings together selected academic and personal projects, professional e
 ├── index.html
 ├── htmls/
 │   ├── contactos.html
-│   ├── planes.html
-│   └── sobre-mi.html
-├── styles/
-│   └── style.css
+│   ├── planes.html        (Proyectos)
+│   └── sobre-mi.html      (Trayectoria)
+├── styles/style.css
+├── script.js              (idioma, formulario y nube de puntos)
+├── fonts/                 (Archivo, alojada en el repo, licencia OFL)
+├── files/                 (CV en PDF)
 ├── imgs/
-└── script.js
+└── tools/build_pages.py   (genera las cuatro páginas)
 ```
+
+## Editing pages
+
+The four HTML pages are generated from a single template so the header, footer and meta tags stay identical. Edit the content in `tools/build_pages.py` and run:
+
+```bash
+python3 tools/build_pages.py
+```
+
+The generated HTML is committed, so GitHub Pages needs no build step.
+
+## Design
+
+The visual language comes from ROS and RViz: a grey 3D viewport with a live point cloud on the home page, and the red/green/blue axis colours, which also mark the three areas of work (X: embedded software, Y: robotics, Z: perception). Typography is a single family, Archivo, using its wide width for headings.
 
 ## Run locally
 

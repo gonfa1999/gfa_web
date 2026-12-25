@@ -14,29 +14,29 @@ Lista de mejoras pendientes para el portfolio. Marca cada casilla al completarla
 
 - [x] **Imágenes en los proyectos:** miniatura o GIF de cada demo. _(Falta la del robot manipulador pick & place: el vídeo no tiene un fotograma aprovechable.)_
 - [ ] **Enlaces a GitHub** en cada proyecto que tenga código; ahora casi todo enlaza a vídeos de LinkedIn (piden iniciar sesión).
-- [ ] **Etiquetas de tecnologías visibles** en cada tarjeta de proyecto.
+- [x] **Etiquetas de tecnologías visibles** en cada tarjeta de proyecto.
 - [x] **Botón "Descargar CV (PDF)"** en la portada y en "Sobre mí".
 - [ ] **Proyectos recientes:** describir el trabajo en Bertrandt / ETRAIR o añadir proyectos personales actuales (Go, cloud, ROS 2…).
-- [ ] **Sustituir frases genéricas** ("creativo, organizado, aprendo rápido") por logros concretos, con cifras si es posible.
-- [ ] Quitar o dar sentido al indicador "01 / 04" de la portada.
+- [x] **Sustituir frases genéricas** ("creativo, organizado, aprendo rápido") por logros concretos, con cifras si es posible.
+- [x] Quitar o dar sentido al indicador "01 / 04" de la portada.
 
 ## 🔍 SEO
 
-- [ ] Versión en inglés con URL propia (`/en/`) o, como mínimo, aplicar el idioma antes de pintar la página para evitar el parpadeo.
+- [ ] Versión en inglés con URL propia (`/en/`) o, como mínimo, aplicar el idioma antes de pintar la página para evitar el parpadeo. _(El parpadeo ya está resuelto; faltan las URLs propias.)_
 - [ ] Añadir `hreflang`, `<link rel="canonical">`, `sitemap.xml` y `robots.txt`.
 
 ## ⚡ Rendimiento y accesibilidad
 
 - [ ] Optimizar la foto de perfil: `imgs/8x8.jpg` pesa 232 KB (976×733) y se muestra a ~250 px → WebP de ~500 px, con un nombre descriptivo (`gonzalo-ferrando.webp`).
-- [ ] Indicar a lectores de pantalla los enlaces que abren en otra pestaña.
-- [ ] Revisar el contraste del texto gris claro sobre el fondo azul marino.
+- [x] Indicar a lectores de pantalla los enlaces que abren en otra pestaña.
+- [x] Revisar el contraste del texto gris claro sobre el fondo azul marino.
 
 ## ✉️ Formulario de contacto
 
-- [ ] Campo trampa (honeypot, `_gotcha`) contra spam en Formspree.
-- [ ] Envío sin salir de la página (fetch) con mensaje de "Mensaje enviado".
+- [x] Campo trampa (honeypot, `_gotcha`) contra spam en Formspree.
+- [x] Envío sin salir de la página (fetch) con mensaje de "Mensaje enviado".
 
 ## 🧱 Estructura del proyecto
 
-- [ ] Evitar copiar a mano la cabecera y el pie en cada página (generador estático tipo Eleventy o includes); ahora ya hay diferencias entre páginas.
+- [x] Evitar copiar a mano la cabecera y el pie en cada página (generador estático tipo Eleventy o includes); ahora ya hay diferencias entre páginas.
 - [ ] Renombrar `htmls/planes.html` → `proyectos.html` (y actualizar enlaces).
